@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Md. Hasnat Bin Aziz — Portfolio</title>
+<style>
+:root{--blue:#1598df;--ink:#303840;--muted:#65717a;--bg:#edf1f4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink);min-height:100vh;display:grid;place-items:center;padding:30px}
+.stage{width:min(1060px,100%);height:590px;animation:portfolioSlideIn .95s cubic-bezier(.16,1,.3,1) both;background:rgba(250,252,253,.86);border-radius:27px;box-shadow:0 20px 55px #aebbc522,0 2px 10px #aebbc51c;position:relative;overflow:hidden;padding:22px 42px}
+.stage:before{content:"";position:absolute;width:430px;height:430px;border-radius:50%;background:radial-gradient(circle,#fff 0%,#f5f8fa 62%,transparent 70%);left:33%;top:75px;z-index:0}
+header{height:42px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:5}
+.logo{font-weight:900;font-size:19px;letter-spacing:-1px;text-decoration:none;color:#303840}.logo span{color:var(--blue)}
+nav{display:flex;gap:28px;margin-left:65px}nav a{font-size:11px;color:#56616a;text-decoration:none;padding:9px 0;position:relative}nav a.active{color:#078ed4}nav a.active:after{content:"";height:2px;width:13px;background:var(--blue);position:absolute;bottom:2px;left:0}
+.talk{background:var(--blue);color:white;text-decoration:none;border-radius:11px;padding:12px 26px;font-size:10px;font-weight:bold;box-shadow:0 8px 17px #1598df33}
+.intro{position:absolute;left:6.5%;top:32%;width:285px;z-index:3}.hello{font-size:18px;font-weight:bold;margin:0 0 10px}.intro h1{font-size:48px;line-height:.95;letter-spacing:-2.5px;margin:0 0 19px;font-weight:950;text-shadow:2px 3px 0 #d6dce0}.intro p{font-size:10.5px;line-height:1.95;color:#66717a;max-width:270px;margin:0}
+.portrait{position:absolute;z-index:2;left:32%;bottom:0;width:39%;height:88%;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+.portrait-photo{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 12px 18px #172a3b22)}
+.right{position:absolute;right:5.5%;top:17%;width:230px;height:70%;z-index:3;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end}
+.tile{width:142px;text-align:center}.tile:nth-child(2){margin-right:-5px}.tile:nth-child(3){margin-right:0}
+.preview{height:91px;border-radius:14px;background:linear-gradient(145deg,#fff,#edf3f7);border:3px solid #fff;box-shadow:0 8px 22px #9aaab522;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.caption{display:inline-block;background:#fff;border-radius:0 0 12px 12px;padding:10px 13px;margin-top:0;min-width:112px;font-size:9px;color:#4c5861;box-shadow:0 7px 18px #9aaab51c}
+.pin{font-size:12px;color:#3b4850;height:17px;line-height:17px}
+.ui{position:relative;display:flex;align-items:center;justify-content:center;gap:5px;width:86%;height:76%;min-height:48px;padding:8px;border:3px solid #7bbce6;border-bottom-width:5px;border-radius:8px;background:linear-gradient(145deg,#fafdff,#dceeff);box-shadow:0 5px 10px #397eb822}
+.ui:before{content:"";position:absolute;left:50%;bottom:-12px;width:24px;height:7px;transform:translateX(-50%);background:#7bbce6;border-radius:0 0 4px 4px}
+.ui span{display:block;flex:1;height:70%;min-width:0;border-radius:4px;background:#fff;box-shadow:0 1px 5px #9daab533;position:relative;overflow:hidden}
+.ui span:before{content:"";position:absolute;left:4px;right:4px;top:5px;height:35%;background:linear-gradient(135deg,#b8ddf8,#dcecff);border-radius:3px}
+.ui span:after{content:"";position:absolute;left:4px;right:4px;top:48%;height:3px;background:#9fc1d9;box-shadow:0 6px #d2dce4,0 12px #d2dce4}
+.ui-icon{display:block;flex:0 0 auto;width:100%;height:100%;max-width:145px;overflow:visible;filter:drop-shadow(0 5px 7px #397eb833);animation:uiFloat 3s ease-in-out infinite}.ui-card{opacity:.15;transform-box:fill-box;transform-origin:center;animation:uiElementIn 2.8s ease-in-out infinite}.ui-card-two{animation-delay:.35s}.ui-card-three{animation-delay:.7s}.ui-phone{animation:uiPhoneIn 2.8s ease-in-out infinite}.ui-pen{animation:uiPenIn 2.8s ease-in-out infinite;transform-origin:20px 90px}.isometric{width:80px;height:65px;background:linear-gradient(145deg,#a7d8f4,#397eb8);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);position:relative}.isometric:after{content:"";position:absolute;inset:17px 18px;background:repeating-linear-gradient(90deg,#f5cf8e 0 9px,#fff 9px 13px);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+/* Animated service marks */
+.tile:nth-child(1) .preview{animation:uiFloat 3s ease-in-out infinite}.tile:nth-child(1) .ui{animation:uiScreenGlow 2.4s ease-in-out infinite}.tile:nth-child(1) .ui span{animation:uiPulse 2.4s ease-in-out infinite}.tile:nth-child(1) .ui span:nth-child(2){animation-delay:.25s}.tile:nth-child(1) .ui span:nth-child(3){animation-delay:.5s}
+.tile:nth-child(2) .isometric{animation:cubeTurn 5s ease-in-out infinite;filter:drop-shadow(0 7px 7px #397eb844)}
+.code-mark{font-family:monospace;font-size:38px;font-weight:800;letter-spacing:-7px;color:#1598df;text-shadow:0 4px 12px #1598df44;animation:codeGlow 2.2s ease-in-out infinite}.code-mark span{display:inline-block;animation:codeBounce 1.6s ease-in-out infinite}.code-mark span:last-child{animation-delay:.18s}
+@keyframes uiElementIn{0%,12%{opacity:.12;transform:translateY(5px)}35%,85%{opacity:1;transform:translateY(0)}100%{opacity:.12;transform:translateY(5px)}}@keyframes uiPhoneIn{0%,20%{opacity:0;transform:translateX(7px)}45%,85%{opacity:1;transform:translateX(0)}100%{opacity:0;transform:translateX(7px)}}@keyframes uiPenIn{0%,30%{opacity:0;transform:translateY(6px) rotate(-8deg)}52%,85%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(6px) rotate(-8deg)}}@keyframes uiScreenGlow{0%,100%{box-shadow:0 5px 10px #397eb822}50%{box-shadow:0 5px 16px #1598df66}}@keyframes uiFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@keyframes uiPulse{0%,100%{transform:translateY(0);background:#fff}50%{transform:translateY(-3px);background:#f0f8ff}}@keyframes cubeTurn{0%,100%{transform:rotateY(0) rotateZ(0) scale(1)}50%{transform:rotateY(180deg) rotateZ(8deg) scale(1.08)}}@keyframes codeGlow{0%,100%{filter:drop-shadow(0 0 0 #1598df00)}50%{filter:drop-shadow(0 0 8px #1598df88)}}@keyframes codeBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes portfolioSlideIn{from{opacity:0;transform:translateX(110vw)}to{opacity:1;transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.stage{animation:none!important}.tile:nth-child(1) .preview,.tile:nth-child(1) .ui,.tile:nth-child(1) .ui span,.ui-card,.ui-phone,.ui-pen,.tile:nth-child(2) .isometric,.code-mark,.code-mark span{animation:none!important}}
+.email{position:absolute;left:3.5%;bottom:13%;z-index:4}.email a{background:#fff;border-radius:9px;padding:9px 12px;text-decoration:none;color:#56616a;font-size:9px;box-shadow:0 5px 15px #aebbc522}.social{display:flex;gap:12px;margin:15px 0 0 30px;align-items:center}.social a{width:29px;height:29px;border-radius:50%;background:#fff;color:#3e4a52;text-decoration:none;display:grid;place-items:center;font-size:12px;font-weight:bold}.social a:first-child{background:var(--blue);color:white;box-shadow:0 6px 12px #1598df44;display:grid;place-items:center;text-align:center;line-height:1;padding:0;margin:0}
+.orb{position:absolute;border-radius:50%;background:linear-gradient(145deg,#fff,#aab6bd);box-shadow:inset -2px -2px 4px #88959b66}.o1{width:17px;height:17px;left:24%;top:19%}.o2{width:14px;height:14px;left:12%;bottom:26%}.o3{width:19px;height:19px;right:15%;top:18%}
+@media(max-width:760px){body{padding:12px}.stage{height:auto;min-height:900px;padding:18px 22px;border-radius:22px}header{gap:10px}.logo{font-size:17px}nav{display:none;position:absolute;top:45px;right:0;margin:0;background:#fff;padding:15px;border-radius:12px;box-shadow:0 8px 25px #0001;flex-direction:column;gap:8px}nav.open{display:flex}.talk{margin-left:auto;padding:11px 16px}.menu{display:block;border:0;background:white;border-radius:8px;padding:9px;color:#344} .intro{top:110px;left:7%;width:86%;text-align:center}.intro h1{font-size:43px}.intro p{margin:auto}.portrait{left:15%;width:70%;height:470px;bottom:155px}.person-placeholder{width:90%;height:88%}.right{top:auto;bottom:120px;left:4%;right:4%;width:92%;height:auto;flex-direction:row;align-items:flex-start;gap:8px}.tile{width:31%}.preview{height:70px}.caption{font-size:8px;min-width:0;width:100%;padding:8px 2px}.pin{height:10px;line-height:10px}.email{bottom:28px;left:50%;transform:translateX(-50%);text-align:center}.social{justify-content:center;margin:12px 0 0}.orb{display:none}}
+@media(min-width:761px){.menu{display:none}}
+
+.official-social{display:flex;gap:14px;margin:15px 0 0 0;align-items:center}
+.official-social a{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;box-sizing:border-box;padding:0;border:0;border-radius:11px;background:#fff;box-shadow:0 5px 15px #aebbc522;animation:socialFloat 2.8s ease-in-out infinite;transition:transform .2s ease}
+.official-social a:nth-child(2){animation-delay:.35s}
+.official-social a:nth-child(3){animation-delay:.7s}
+.official-social a:hover{transform:translateY(-4px) scale(1.06)}
+.official-social a:active{transform:scale(.94)}
+.official-social a:focus-visible{outline:2px solid #7d8b94;outline-offset:4px}
+.official-social svg{display:block;width:26px;height:26px;max-width:26px;max-height:26px}
+@keyframes socialFloat{0%,100%{transform:translateY(0) rotate(0deg)}25%{transform:translateY(-4px) rotate(-3deg)}50%{transform:translateY(-1px) rotate(2deg)}75%{transform:translateY(-5px) rotate(-2deg)}}
+@media(max-width:760px){.email{left:18px;bottom:28px;transform:none;text-align:left}.official-social{justify-content:flex-start;gap:11px}}
+
+/* Directional page transitions: forward enters from right; back enters from left */
+.page{animation:portfolioEnterRight .68s cubic-bezier(.16,1,.3,1) both}
+.stage{will-change:transform}
+@keyframes portfolioEnterRight{from{opacity:.72;transform:translateX(105vw)}to{opacity:1;transform:translateX(0)}}
+@keyframes portfolioEnterLeft{from{opacity:.72;transform:translateX(-105vw)}to{opacity:1;transform:translateX(0)}}
+@keyframes portfolioExitLeft{from{opacity:1;transform:translateX(0)}to{opacity:.72;transform:translateX(-105vw)}}
+@keyframes portfolioExitRight{from{opacity:1;transform:translateX(0)}to{opacity:.72;transform:translateX(105vw)}}
+body.portfolio-enter-back .page,body.portfolio-enter-back .stage{animation:portfolioEnterLeft .68s cubic-bezier(.16,1,.3,1) both!important}
+body.portfolio-exit-forward .page,body.portfolio-exit-forward .stage{animation:portfolioExitLeft .42s cubic-bezier(.7,0,.84,0) both!important}
+body.portfolio-exit-back .page,body.portfolio-exit-back .stage{animation:portfolioExitRight .42s cubic-bezier(.7,0,.84,0) both!important}
+@media(prefers-reduced-motion:reduce){.page,.stage,body.portfolio-enter-back .page,body.portfolio-enter-back .stage,body.portfolio-exit-forward .page,body.portfolio-exit-forward .stage,body.portfolio-exit-back .page,body.portfolio-exit-back .stage{animation:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<main class="stage">
+<span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
+<header><a class="logo" href="home.html">hasnat<span>.com</span></a><nav id="nav"><a class="active" href="home.html">Home</a><a href="services.html">Services</a><a href="certificate.html">Certificate</a><a href="about.html">About me</a></nav><button class="talk" type="button" data-contact-open>LET'S TALK</button><button class="menu" onclick="document.getElementById('nav').classList.toggle('open')" aria-label="Menu">☰</button></header>
+<section class="intro" id="home"><p class="hello">Hello, I'm</p><h1>HASNat</h1><p>Md. Hasnat Bin Aziz. Welcome to my personal portfolio. I’m passionate about learning, creating meaningful work, and connecting with people.</p></section>
+<div class="portrait"><img class="portrait-photo" src="hasnat-photo.png" alt="MD Hasnat Bin Aziz"></div>
+<aside class="right" id="services">
+<div class="tile"><div class="preview"><svg class="ui-icon" viewBox="0 0 150 110" role="img" aria-label="UI and UX design icon showing a monitor, mobile interface and design pen" xmlns="http://www.w3.org/2000/svg">
+<g class="ui-monitor"><rect x="8" y="8" width="104" height="72" rx="8" fill="#e7f4ff" stroke="#238bc9" stroke-width="4"/><rect x="15" y="15" width="90" height="10" rx="3" fill="#8fc9ed"/><circle cx="21" cy="20" r="1.5" fill="#fff"/><rect class="ui-card ui-card-one" x="16" y="32" width="27" height="39" rx="4" fill="#fff" stroke="#b6d9ef"/><rect class="ui-card ui-card-two" x="49" y="32" width="55" height="17" rx="4" fill="#fff" stroke="#b6d9ef"/><rect class="ui-card ui-card-three" x="49" y="54" width="55" height="17" rx="4" fill="#fff" stroke="#b6d9ef"/><path d="M52 80v7m18-7v7m-29 0h58" stroke="#238bc9" stroke-width="4" stroke-linecap="round"/></g>
+<g class="ui-phone"><rect x="105" y="43" width="35" height="61" rx="7" fill="#fff" stroke="#167db8" stroke-width="3"/><rect x="110" y="51" width="25" height="42" rx="3" fill="#d9efff"/><rect x="114" y="56" width="17" height="10" rx="2" fill="#80c4ed"/><path d="M114 72h17m-17 5h12" stroke="#6ca9ce" stroke-width="2" stroke-linecap="round"/><circle cx="122.5" cy="98" r="1.8" fill="#238bc9"/></g>
+<g class="ui-pen"><path d="M5 95l20-20 8 8-20 20-10 2z" fill="#ffc76a" stroke="#9b6a2d" stroke-width="2" stroke-linejoin="round"/><path d="M25 75l5-5 8 8-5 5" fill="#eaf5fc" stroke="#238bc9" stroke-width="2"/></g></svg></div><div class="pin">⌖</div><div class="caption">UI/UX Designer</div></div>
+<div class="tile"><div class="preview"><div class="isometric"></div></div><div class="pin">⌖</div><div class="caption">3D Designer</div></div>
+<div class="tile"><div class="preview"><div class="code-mark"><span>&lt;</span><span>/&gt;</span></div></div><div class="pin">⌖</div><div class="caption">Web Developer</div></div>
+</aside>
+<div class="email" aria-label="Social media links">
+  <div class="social official-social">
+    <a href="https://www.facebook.com/mdhasnatbinaziz" target="_blank" rel="noopener noreferrer" aria-label="Facebook official profile" title="Facebook">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#1877F2"/><path fill="#fff" d="M22.4 34V21.8h4.1l.6-4.8h-4.7v-3.1c0-1.4.4-2.3 2.4-2.3h2.5V7.3c-.4-.1-1.9-.2-3.6-.2-3.6 0-6.1 2.2-6.1 6.3V17h-4.1v4.8h4.1V34z"/></svg>
+    </a>
+    <a href="mailto:hasnatbin123@gmail.com" aria-label="Email hasnatbin123@gmail.com" title="hasnatbin123@gmail.com">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="9" width="32" height="23" rx="4" fill="#fff"/><path d="M5 12.5 20 24l15-11.5" fill="none" stroke="#EA4335" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 13v15" stroke="#4285F4" stroke-width="4" stroke-linecap="round"/><path d="M35 13v15" stroke="#34A853" stroke-width="4" stroke-linecap="round"/><path d="M5 12.5 20 24l15-11.5" fill="none" stroke="#FBBC04" stroke-width="1.2"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/mdhasnatbinaziz" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn official profile" title="LinkedIn">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="7" fill="#0A66C2"/><path fill="#fff" d="M10 16h4.4v14H10zm2.2-6.2a2.55 2.55 0 1 1 0 5.1 2.55 2.55 0 0 1 0-5.1M17 16h4.2v1.9h.1c.6-1.1 2-2.3 4.1-2.3 4.4 0 5.2 2.9 5.2 6.6V30h-4.4v-6.9c0-1.6 0-3.7-2.3-3.7s-2.6 1.8-2.6 3.6V30H17z"/></svg>
+    </a>
+  </div>
+</div>
+</main>
+
+<div class="contact-overlay" id="contactPopup" aria-hidden="true">
+  <section class="contact-dialog" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+    <button class="contact-close" type="button" aria-label="Close contact popup" data-contact-close>&times;</button>
+    <p class="contact-eyebrow">GET IN TOUCH</p>
+    <h2 id="contactTitle">Let's Connect</h2>
+    <p class="contact-description">Choose how you'd like to contact me.</p>
+    <div class="contact-links">
+      <a class="contact-link" href="tel:+8801824954644"><span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#1598df"/><path d="M13.2 9.5c-.8 0-3.2 2.1-3.2 4.2 0 7.8 8.5 16.3 16.3 16.3 2.1 0 4.2-2.4 4.2-3.2 0-.6-4.1-3.4-5.1-3.4-.7 0-1.8 1.5-2.5 1.5-1.4 0-7.8-6.4-7.8-7.8 0-.7 1.5-1.8 1.5-2.5 0-1-2.8-5.1-3.4-5.1z" fill="#fff"/></svg></span><span><strong>Phone Call</strong><small>+8801824954644</small></span><span class="contact-arrow">↗</span></a>
+      <a class="contact-link" href="https://wa.me/8801824954644" target="_blank" rel="noopener noreferrer"><span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#25D366"/><path d="M11 29l1.4-5A12 12 0 1 1 17 28.5L11 29z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 14.5c-.5 0-1.2 1-1.2 2 0 2.5 4.2 7 7 7 .9 0 2-.7 2-1.3l-2.3-1.7-1.6 1.1c-1.5-.6-2.5-1.6-3.1-3.1l1.1-1.6-1.7-2.4z" fill="#fff"/></svg></span><span><strong>WhatsApp</strong><small>Chat directly on WhatsApp</small></span><span class="contact-arrow">↗</span></a>
+      <a class="contact-link" href="https://www.facebook.com/mdhasnatbinaziz" target="_blank" rel="noopener noreferrer"><span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#1877F2"/><path fill="#fff" d="M22.4 34V21.8h4.1l.6-4.8h-4.7v-3.1c0-1.4.4-2.3 2.4-2.3h2.5V7.3c-.4-.1-1.9-.2-3.6-.2-3.6 0-6.1 2.2-6.1 6.3V17h-4.1v4.8h4.1V34z"/></svg></span><span><strong>Facebook</strong><small>mdhasnatbinaziz</small></span><span class="contact-arrow">↗</span></a>
+      <a class="contact-link" href="https://www.instagram.com/mdhasnatbinaziz/" target="_blank" rel="noopener noreferrer"><span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".68" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="2" y="2" width="36" height="36" rx="11" fill="url(#igGrad)"/><rect x="9" y="9" width="22" height="22" rx="7" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="20" cy="20" r="5.2" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="27.3" cy="12.9" r="1.7" fill="#fff"/></svg></span><span><strong>Instagram</strong><small>@mdhasnatbinaziz</small></span><span class="contact-arrow">↗</span></a>
+      <a class="contact-link" href="https://www.linkedin.com/in/mdhasnatbinaziz" target="_blank" rel="noopener noreferrer"><span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="7" fill="#0A66C2"/><path fill="#fff" d="M10 16h4.4v14H10zm2.2-6.2a2.55 2.55 0 1 1 0 5.1 2.55 2.55 0 0 1 0-5.1M17 16h4.2v1.9h.1c.6-1.1 2-2.3 4.1-2.3 4.4 0 5.2 2.9 5.2 6.6V30h-4.4v-6.9c0-1.6 0-3.7-2.3-3.7s-2.6 1.8-2.6 3.6V30H17z"/></svg></span><span><strong>LinkedIn</strong><small>mdhasnatbinaziz</small></span><span class="contact-arrow">↗</span></a>
+    </div>
+    <p class="contact-footnote">Telegram will be added later.</p>
+  </section>
+</div>
+<style>
+.talk{cursor:pointer;font-family:inherit}
+.contact-overlay{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(13,25,36,.58);backdrop-filter:blur(7px)}
+.contact-overlay.is-open{display:flex}
+.contact-dialog{position:relative;width:min(100%,440px);max-height:calc(100vh - 36px);overflow:auto;background:#fff;border:1px solid #e7edf1;border-radius:24px;padding:30px;box-shadow:0 24px 80px rgba(0,0,0,.2);animation:contactIn .22s ease-out}
+@keyframes contactIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.contact-close{position:absolute;top:16px;right:17px;width:34px;height:34px;border:0;border-radius:50%;background:#f0f5f8;color:#34434d;font-size:24px;line-height:1;cursor:pointer}
+.contact-eyebrow{margin:0 0 8px;color:#1689c8;font-size:10px;font-weight:800;letter-spacing:2px}
+.contact-dialog h2{margin:0;color:#17232d;font-size:29px;letter-spacing:-1px}
+.contact-description{margin:8px 0 20px;color:#73808a;font-size:13px}
+.contact-links{display:grid;gap:10px}
+.contact-link{display:flex;align-items:center;gap:12px;padding:12px 13px;border:1px solid #e8eef2;border-radius:14px;text-decoration:none;color:#1d2a34;transition:transform .18s,border-color .18s,background .18s}
+.contact-link:hover{transform:translateY(-2px);border-color:#9bd2ee;background:#f7fcff}
+.contact-icon{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:12px;background:#eaf6fd;color:#1689c8;font-weight:800;font-size:18px}
+.contact-icon{padding:0;background:transparent;overflow:visible}.contact-icon svg{display:block;width:38px;height:38px;flex:0 0 38px}.contact-link strong,.contact-link small{display:block}
+.contact-link strong{font-size:13px}
+.contact-link small{margin-top:3px;color:#7a8790;font-size:11px}
+.contact-arrow{margin-left:auto;color:#1689c8;font-size:16px}
+.contact-footnote{margin:16px 0 0;color:#96a0a8;font-size:10px;text-align:center}
+@media(max-width:700px){.talk{display:inline-flex!important;align-items:center;justify-content:center;margin-left:auto;padding:10px 14px;font-size:10px}.contact-dialog{padding:25px 19px;border-radius:20px}.contact-dialog h2{font-size:25px}}
+@media(prefers-reduced-motion:reduce){.contact-dialog{animation:none}.contact-link,.official-social a{transition:none;animation:none!important}}
+
+/* Consistent always-moving social/contact icons on every page */
+.contact-icon{animation:contactIconFloat 2.8s ease-in-out infinite;transform-origin:center}
+.contact-link:nth-child(2) .contact-icon{animation-delay:.18s}
+.contact-link:nth-child(3) .contact-icon{animation-delay:.36s}
+.contact-link:nth-child(4) .contact-icon{animation-delay:.54s}
+.contact-link:nth-child(5) .contact-icon{animation-delay:.72s}
+@keyframes contactIconFloat{0%,100%{transform:translateY(0) rotate(0deg)}25%{transform:translateY(-3px) rotate(-4deg)}50%{transform:translateY(-1px) rotate(3deg)}75%{transform:translateY(-4px) rotate(-2deg)}}
+@media(prefers-reduced-motion:reduce){.contact-icon{animation:none!important}}
+</style>
+<script>
+(function(){
+  const popup=document.getElementById('contactPopup');
+  if(!popup)return;
+  const open=()=>{popup.classList.add('is-open');popup.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';const close=popup.querySelector('[data-contact-close]');if(close)close.focus();};
+  const close=()=>{popup.classList.remove('is-open');popup.setAttribute('aria-hidden','true');document.body.style.overflow='';};
+  document.querySelectorAll('[data-contact-open]').forEach(el=>el.addEventListener('click',open));
+  popup.querySelector('[data-contact-close]').addEventListener('click',close);
+  popup.addEventListener('click',e=>{if(e.target===popup)close();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&popup.classList.contains('is-open'))close();});
+})();
+</script>
+
+
+<script>
+(function(){
+  const root=document.querySelector('.stage, .page');
+  if(!root) return;
+  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const markBack=()=>{try{sessionStorage.setItem('portfolio-transition-direction','back')}catch(e){}};
+  const enterBack=()=>{document.body.classList.remove('portfolio-exit-forward','portfolio-exit-back');document.body.classList.add('portfolio-enter-back');};
+  const consumeDirection=()=>{try{if(sessionStorage.getItem('portfolio-transition-direction')==='back'){sessionStorage.removeItem('portfolio-transition-direction');enterBack();}}catch(e){}};
+  consumeDirection();
+  window.addEventListener('pageshow',consumeDirection);
+  window.addEventListener('popstate',enterBack);
+  document.addEventListener('click',function(event){
+    const link=event.target.closest&&event.target.closest('a[href]');
+    if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return;
+    if(link.target==='_blank'||link.hasAttribute('download')) return;
+    let target; try{target=new URL(link.href,location.href)}catch(e){return;}
+    if(target.origin!==location.origin) return;
+    if(target.pathname===location.pathname&&target.search===location.search&&target.hash) return;
+    if(target.pathname===location.pathname&&target.search===location.search) return;
+    event.preventDefault();
+    if(link.classList.contains('back')){
+      let sameSite=false;try{sameSite=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+      if(history.length>1&&sameSite){markBack();if(!reduced)document.body.classList.add('portfolio-exit-back');setTimeout(()=>history.back(),reduced?0:420);}
+      else{if(!reduced)document.body.classList.add('portfolio-exit-forward');setTimeout(()=>location.href=target.href,reduced?0:420);}
+      return;
+    }
+    if(!reduced)document.body.classList.add('portfolio-exit-forward');
+    setTimeout(()=>{location.href=target.href;},reduced?0:420);
+  });
+})();
+</script>
+
+</body></html>
