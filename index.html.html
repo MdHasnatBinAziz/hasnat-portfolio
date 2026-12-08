@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Md. Hasnat Bin Aziz — Portfolio</title>
+<style>
+:root{--blue:#1598df;--ink:#303840;--muted:#65717a;--bg:#edf1f4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink);min-height:100vh;display:grid;place-items:center;padding:30px}
+.stage{width:min(1060px,100%);height:590px;background:rgba(250,252,253,.86);border-radius:27px;box-shadow:0 20px 55px #aebbc522,0 2px 10px #aebbc51c;position:relative;overflow:hidden;padding:22px 42px}
+.stage:before{content:"";position:absolute;width:430px;height:430px;border-radius:50%;background:radial-gradient(circle,#fff 0%,#f5f8fa 62%,transparent 70%);left:33%;top:75px;z-index:0}
+header{height:42px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:5}
+.logo{font-weight:900;font-size:19px;letter-spacing:-1px;text-decoration:none;color:#303840}.logo span{color:var(--blue)}
+nav{display:flex;gap:28px;margin-left:65px}nav a{font-size:11px;color:#56616a;text-decoration:none;padding:9px 0;position:relative}nav a.active{color:#078ed4}nav a.active:after{content:"";height:2px;width:13px;background:var(--blue);position:absolute;bottom:2px;left:0}
+.talk{background:var(--blue);color:white;text-decoration:none;border-radius:11px;padding:12px 26px;font-size:10px;font-weight:bold;box-shadow:0 8px 17px #1598df33}
+.intro{position:absolute;left:6.5%;top:32%;width:285px;z-index:3}.hello{font-size:18px;font-weight:bold;margin:0 0 10px}.intro h1{font-size:48px;line-height:.95;letter-spacing:-2.5px;margin:0 0 19px;font-weight:950;text-shadow:2px 3px 0 #d6dce0}.intro p{font-size:10.5px;line-height:1.95;color:#66717a;max-width:270px;margin:0}
+.portrait{position:absolute;z-index:2;left:32%;bottom:0;width:39%;height:88%;display:flex;align-items:flex-end;justify-content:center}
+.person-placeholder{width:78%;height:88%;border-radius:48% 48% 0 0;background:linear-gradient(145deg,#dce4e9,#fdfefe 60%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.person-placeholder:before{content:"";position:absolute;top:9%;width:112px;height:132px;border-radius:48% 48% 44% 44%;background:linear-gradient(120deg,#aab8c1,#e5eaed);box-shadow:inset -9px -5px 15px #81909a55}
+.person-placeholder:after{content:"";position:absolute;top:37%;width:235px;height:310px;border-radius:45% 45% 0 0;background:linear-gradient(100deg,#34495a,#53697a 55%,#263947);box-shadow:inset 20px 0 25px #172a3b55}
+.initials{position:absolute;z-index:3;top:25%;font-size:18px;font-weight:bold;color:#33434d;background:#ffffffc9;padding:7px 12px;border-radius:20px}
+.photo-note{position:absolute;z-index:4;bottom:18px;font-size:9px;color:#fff;text-align:center;opacity:.9}
+.right{position:absolute;right:5.5%;top:17%;width:230px;height:70%;z-index:3;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end}
+.tile{width:142px;text-align:center}.tile:nth-child(2){margin-right:-5px}.tile:nth-child(3){margin-right:0}
+.preview{height:91px;border-radius:14px;background:linear-gradient(145deg,#fff,#edf3f7);border:3px solid #fff;box-shadow:0 8px 22px #9aaab522;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.caption{display:inline-block;background:#fff;border-radius:0 0 12px 12px;padding:10px 13px;margin-top:0;min-width:112px;font-size:9px;color:#4c5861;box-shadow:0 7px 18px #9aaab51c}
+.pin{font-size:12px;color:#3b4850;height:17px;line-height:17px}
+.ui{display:flex;gap:5px;width:85%;height:74%;padding:7px}.ui span{flex:1;border-radius:5px;background:#fff;box-shadow:0 1px 5px #9daab533;position:relative}.ui span:before{content:"";position:absolute;left:4px;right:4px;top:7px;height:23px;background:#dcecff;border-radius:3px}.ui span:after{content:"";position:absolute;left:4px;right:4px;top:36px;height:3px;background:#b8c8d6;box-shadow:0 7px #d2dce4,0 14px #d2dce4}
+.isometric{width:80px;height:65px;background:linear-gradient(145deg,#a7d8f4,#397eb8);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);position:relative}.isometric:after{content:"";position:absolute;inset:17px 18px;background:repeating-linear-gradient(90deg,#f5cf8e 0 9px,#fff 9px 13px);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.email{position:absolute;left:3.5%;bottom:13%;z-index:4}.email a{background:#fff;border-radius:9px;padding:9px 12px;text-decoration:none;color:#56616a;font-size:9px;box-shadow:0 5px 15px #aebbc522}.social{display:flex;gap:12px;margin:15px 0 0 30px;align-items:center}.social a{width:29px;height:29px;border-radius:50%;background:#fff;color:#3e4a52;text-decoration:none;display:grid;place-items:center;font-size:12px;font-weight:bold}.social a:first-child{background:var(--blue);color:white;box-shadow:0 6px 12px #1598df44}
+.orb{position:absolute;border-radius:50%;background:linear-gradient(145deg,#fff,#aab6bd);box-shadow:inset -2px -2px 4px #88959b66}.o1{width:17px;height:17px;left:24%;top:19%}.o2{width:14px;height:14px;left:12%;bottom:26%}.o3{width:19px;height:19px;right:15%;top:18%}
+@media(max-width:760px){body{padding:12px}.stage{height:auto;min-height:900px;padding:18px 22px;border-radius:22px}header{gap:10px}.logo{font-size:17px}nav{display:none;position:absolute;top:45px;right:0;margin:0;background:#fff;padding:15px;border-radius:12px;box-shadow:0 8px 25px #0001;flex-direction:column;gap:8px}nav.open{display:flex}.talk{margin-left:auto;padding:11px 16px}.menu{display:block;border:0;background:white;border-radius:8px;padding:9px;color:#344} .intro{top:110px;left:7%;width:86%;text-align:center}.intro h1{font-size:43px}.intro p{margin:auto}.portrait{left:15%;width:70%;height:470px;bottom:155px}.person-placeholder{width:90%;height:88%}.right{top:auto;bottom:120px;left:4%;right:4%;width:92%;height:auto;flex-direction:row;align-items:flex-start;gap:8px}.tile{width:31%}.preview{height:70px}.caption{font-size:8px;min-width:0;width:100%;padding:8px 2px}.pin{height:10px;line-height:10px}.email{bottom:28px;left:50%;transform:translateX(-50%);text-align:center}.social{justify-content:center;margin:12px 0 0}.orb{display:none}}
+@media(min-width:761px){.menu{display:none}}
+</style>
+</head>
+<body>
+<main class="stage">
+<span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
+<header><a class="logo" href="#home">hasnat<span>.</span></a><nav id="nav"><a class="active" href="#home">Home</a><a href="#works">Works</a><a href="#services">Services</a><a href="#about">About me</a></nav><a class="talk" href="mailto:your.email@example.com">LET'S TALK</a><button class="menu" onclick="document.getElementById('nav').classList.toggle('open')" aria-label="Menu">☰</button></header>
+<section class="intro" id="home"><p class="hello">Hello, I'm</p><h1>HASNat</h1><p>Md. Hasnat Bin Aziz. Welcome to my personal portfolio. I’m passionate about learning, creating meaningful work, and connecting with people.</p></section>
+<div class="portrait"><div class="person-placeholder"><span class="initials">YOUR PHOTO</span><span class="photo-note">Replace this area with your portrait</span></div></div>
+<aside class="right" id="services">
+<div class="tile"><div class="preview"><div class="ui"><span></span><span></span><span></span></div></div><div class="pin">⌖</div><div class="caption">UI/UX Designer</div></div>
+<div class="tile"><div class="preview"><div class="isometric"></div></div><div class="pin">⌖</div><div class="caption">3D Designer</div></div>
+<div class="tile"><div class="preview"><div class="ui"><span></span><span></span><span></span></div></div><div class="pin">⌖</div><div class="caption">Web Developer</div></div>
+</aside>
+<div class="email"><a href="mailto:your.email@example.com">your.email@example.com</a><div class="social"><a href="mailto:your.email@example.com">✉</a><a href="#">◎</a><a href="#">Be</a></div></div>
+</main>
+</body></html>
